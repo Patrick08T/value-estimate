@@ -1,0 +1,7 @@
+# value-estimate 运行依赖（锁定主版本，见 design 决策 6/7）
+streamlit==1.58.0
+plotly==6.8.0
+pandas==3.0.4
+akshare==1.18.64
+# Baostock 为可选增强源，默认不启用（design 决策 2）；如需启用：
+# baostock==0.8.9

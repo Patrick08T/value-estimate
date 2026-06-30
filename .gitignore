@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境（体积巨大，绝不提交——否则触发 inotify/部署超限）
+.venv/
+venv/
+env/
+
+# 运行时生成的本地数据缓存
+.value_estimate_cache/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Claude 本地工具配置（对部署无用）
+.claude/

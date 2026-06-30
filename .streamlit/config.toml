@@ -1,0 +1,9 @@
+# Streamlit 项目配置
+# 关闭文件热重载：避免监视庞大的 .venv 依赖树触发
+# "inotify watch limit reached"（Linux inotify 配额耗尽）。
+# 使用 app 不需要热重载；改了源码手动重启即可。
+[server]
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
