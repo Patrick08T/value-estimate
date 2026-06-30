@@ -43,3 +43,33 @@ uv pip install --python .venv/bin/python -r requirements.txt
 PYTHONPATH=. .venv/bin/python tests/test_e2e.py
 ```
 覆盖：非金融/银行真实样本跑通、排雷前置闸、参数校验、报错与逐模型降级。
+
+## 部署到云端（Streamlit Community Cloud，免费，手机可用）
+
+服务端跑 Python/akshare，手机浏览器当客户端访问——这是 Streamlit 应用上手机的标准方式。
+
+**1. 推到 GitHub**（已 `git init` 并完成首次提交，分支 `main`）：
+
+```bash
+# 方式 A：用 gh CLI（需先 gh auth login）
+gh repo create value-estimate --public --source=. --push
+
+# 方式 B：网页建仓后手动推
+#   先在 github.com 新建空仓库 value-estimate（不要勾 README）
+git remote add origin https://github.com/<你的用户名>/value-estimate.git
+git push -u origin main
+```
+
+**2. 在 Streamlit Community Cloud 部署**：
+
+1. 打开 <https://share.streamlit.io>，用 GitHub 账号登录并授权。
+2. 点 **Create app → Deploy a public app from GitHub**。
+3. 选仓库 `value-estimate`、分支 `main`、主文件 `app.py`。
+4. （Advanced settings）Python 版本选 **3.12**。
+5. 点 **Deploy**，首次安装 akshare 依赖约需数分钟。
+6. 得到公网地址，形如 `https://<名字>.streamlit.app`。
+
+**3. 手机上用**：Chrome 打开该地址 → 菜单 **添加到主屏幕** → 得到 App 图标，点开即用。
+
+> 免费层约 1GB 内存，个人深挖单股足够；akshare 首次冷启动稍慢属正常。
+> 数据为公开财报、估值仅供研究，请勿据此直接交易。
